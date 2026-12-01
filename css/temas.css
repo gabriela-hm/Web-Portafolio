@@ -16,7 +16,7 @@
   --color-slate-900: #0f172a;
   --color-slate-950: #020617;
 
-  --color-blue-tint: #e0f2fe;
+  --color-blue-tint: #cbeaff;
   --color-blue-soft: #bae6fd;
   --color-blue-sky: #7dd3fc;
   --color-blue-bright: #38bdf8;
@@ -56,10 +56,10 @@
   --page-edges-border: #cbd5e1;
 
   /* Ondas  */
-  --wave-1: #C1E3F5;
+  --wave-1: #b0e0f7;
   --wave-2: #61C4FA;
-  --wave-3: #0686CB;
-  --wave-4: #05699E;
+  --wave-3: #289DD7;
+  --wave-4: #2081B1;
 
  /* Portada: textos y adornos */
   --tag-bg: var(--color-blue-tint);
@@ -133,24 +133,18 @@
   --paragraph: var(--color-slate-700);
   --check-icon: var(--color-emerald);
   --check-icon-fill: var(--color-white);
-
-  --quote-bg: #FCE6F9;                         /* frase que se escribe sola */
+  /* frase que se escribe sola */
+  --quote-bg: #FCE6F9;                         
   --quote-text: var(--color-slate-500);
   --quote-author: var(--color-slate-600);
   --quote-cursor: var(--color-slate-950);
 
   /* DESAFÍOS TARJETAS SCRUM */
-  --cloud-bg: var(--color-blue-tint);
-  --cloud-border: var(--color-blue-soft);
-  --star-letter: var(--color-blue-deep);
-  --star-title: var(--color-slate-800);
-  --star-text: var(--color-slate-800);
-  --star-button: var(--color-blue-navy);
-  --star-button-text: var(--color-white);
-  --star-button-border: var(--color-paper);
-  --star-button-hover: var(--color-slate-700);
-  --star-focus: var(--color-blue-midnight);
-  --pulse: rgba(2, 132, 199, 0.4);                /* brillo del botón "Ver" */
+  --border-card: var(--color-blue-bright);
+  --bg-gradient: linear-gradient(120deg, #d4f0fd 60%,#eaf6fc   88%,rgb(180, 196, 232) 40%, rgba(124, 189, 232, 0.603) 48%);
+  --bg-gradient-back: linear-gradient(120deg, #6cc1fd 30%, #82c5f5 88%,#97d0ea  40%, #b7e6fc 78%);
+  --text-title: var(--color-blue-deep);
+  --text-front: var(--color-blue-midnight);
 
   /* STACK DE HERRAMIENTAS  */
   --badge-bg: var(--color-paper);
@@ -233,10 +227,10 @@ body[data-tema="atardecer"] {
   --page-edges-border: #fdba74;
 
     /* Ondas  */
-  --wave-1: #fed7aa;
-  --wave-2: #fb9a5b;
-  --wave-3: #d9467a;
-  --wave-4: #6b2a86;
+  --wave-1: #fdd065;
+  --wave-2: #fa795c;
+  --wave-3: #b86099;
+  --wave-4: #6552b7;
 
   /* Portada: textos y adornos */
   --tag-bg: var(--color-orange-tint);
@@ -316,17 +310,12 @@ body[data-tema="atardecer"] {
   --quote-cursor: var(--color-or-slate-950);
 
    /* DESAFÍOS TARJETAS SCRUM */
-  --cloud-bg: #fff1e6;
-  --cloud-border: #fdba74;
-  --star-letter: #c2410c;
-  --star-title: #2d1236;
-  --star-text: #2d1236;
-  --star-button: #9a3412;
-  --star-button-text: #ffffff;
-  --star-button-border: #fff8f1;
-  --star-button-hover: #6b2a86;
-  --star-focus: #4a1d5c;
-  --pulse: rgba(234, 88, 12, 0.4);
+  --border-card: var(--color-orange-primary);
+  --bg-gradient: linear-gradient(120deg, bisque 60%, rgb(255, 231, 222) 88%,rgb(255, 211, 195) 40%, rgba(255, 127, 80, 0.603) 48%);
+  --bg-gradient-back: linear-gradient(120deg, rgb(255, 174, 145) 30%, coral 88%,bisque 40%, rgb(255, 185, 160) 78%);
+  --text-title: var(--color-orange-deep);
+  --text-front: var(--color-orange-midnight);
+  --text-back: var(--color-or-paper);
 
   /* STACK DE HERRAMIENTAS  */
   --badge-bg: var(--color-or-paper);
@@ -350,128 +339,170 @@ body[data-tema="atardecer"] {
 
 
 
-/*
-3. MODO NOCHE-----------------------------------------------------------------------------------------------------------
+
+ /*  MODO NOCHE-----------------------------------------------------------------------------------------------------------*/
    
 
- body[data-tema="noche"] {
+body[data-tema="noche"] {
+  /*  COLORES */
+  --color-ni-white: #f3f1f9;
+  --color-ni-paper: #fcfdfe;
+  --color-ni-slate-50: #EBEDFA;
+  --color-ni-slate-100: #C7CDF0;
+  --color-ni-slate-200: #A2ADE6;
+  --color-ni-slate-300: #7E8CDD;
+  --color-ni-slate-400: #5A6CD3;
+  --color-ni-slate-500: #364CC9;
+  --color-ni-slate-600: #2C3EA5;
+  --color-ni-slate-700: #223081;
+  --color-ni-slate-800: #172688;
+  --color-ni-slate-900: #101B61;
+  --color-ni-slate-950: #0A1039;
 
-  
-  --bg-animated: url();
+  --color-ni-tint: #d6ddf4;
+  --color-ni-soft: #b3b9cd;
+  --color-ni-sky: #797e8e;
+  --color-ni-bright: #2E5BFF;
+  --color-ni-primary: #002DD1;
+  --color-ni-deep: #0023A3;
+  --color-ni-navy: #001975;
+  --color-ni-midnight: #000F47;
+  --color-ni-orange: #e67b33;
+  --color-ni-orange-soft: #F2BB97;
+  --color-ni-orange-oscuro: #E36C1C;
+
+
+  /* FONDO DE LA PÁGINA */
+  --bg-animated: url("../img/noche_estrellada.gif");
   --bg-fallback: #0f172a;
 
-  --text-base: var(--color-slate-100);
-  --selection: var(--color-blue-deep);
+  /* GENERALES  */
+  --text-base: var(--color-ni-slate-100);
+  --selection: var(--color-ni-deep);
   --glow: rgba(56, 189, 248, 0.3);
-  --glow-strong: rgba(56, 189, 248, 0.45);
+  --glow-strong: rgba(51, 52, 52, 0.45);
 
-   Portada: libro 
-  --book-bg: #172036;
-  --book-border: rgba(71, 85, 105, 0.9);
-  --book-back: #1e293b;
-  --spine-bg: linear-gradient(90deg, #0b1220 0%, #334155 45%, #1e293b 90%, #0f172a 100%);
-  --spine-border: #334155;
-  --spine-text: var(--color-slate-300);
-  --spine-dot: var(--color-blue-bright);
-  --page-edges-bg: repeating-linear-gradient(90deg, #334155 0px, #1e293b 1.5px, #0f172a 3px);
+   /* PORTADA: LIBRO  */
+  --book-bg: #a9aece;
+  --book-border: rgba(42, 43, 45, 0.9);
+  --book-back:var(--color-ni-paper);
+  /* Lomo */
+  --spine-bg: linear-gradient(90deg, #0b1220 0%, #23272e 45%, #1e293b 90%, #0f172a 100%);
+  --spine-border: #393e46;
+  --spine-text: var(--color-ni-slate-100);
+  --spine-dot: var(--color-ni-slate-300);
+
+  /* Borde de las páginas */
+  --page-edges-bg: repeating-linear-gradient(90deg, #171819 0px, #1e293b 1.5px, #0f172a 3px);
   --page-edges-border: #0f172a;
-  --wave-1: #5b6fb5;
-  --wave-2: #3f57a8;
-  --wave-3: #2a3d82;
-  --wave-4: #1b2a5e;
 
-   Portada: textos y adornos 
-  --tag-bg: #1e3a5f;
-  --tag-text: var(--color-blue-soft);
-  --tag-border: #2b5c8a;
+  /* Ondas  */
+  --wave-1: #131a48;
+  --wave-2: #0d1338;
+  --wave-3: #0b1133;
+  --wave-4: #070c26;
+
+   /* Portada: textos y adornos */
+  --tag-bg: var(--color-ni-tint);
+  --tag-text: var(--color-ni-navy);
+  --tag-border: var(--color-ni-soft);
   --tag-alt-bg: rgba(15, 23, 42, 0.9);
-  --tag-alt-text: var(--color-slate-200);
-  --tag-alt-border: var(--color-slate-600);
-  --title: var(--color-blue-tint);
-  --title-accent: var(--color-blue-sky);
-  --divider: var(--color-blue-bright);
-  --author: var(--color-slate-100);
-  --subtitle: var(--color-blue-sky);
-  --description: var(--color-slate-300);
-  --bubble-bg: var(--color-slate-900);
-  --bubble-border: rgba(56, 189, 248, 0.4);
-  --bubble-code: var(--color-blue-sky);
-  --disc-bg: var(--color-blue-deep);
-  --disc-hover: var(--color-blue-bright);
-  --action-text: var(--color-slate-100);
-  --action-hover: var(--color-blue-sky);
-  --action-sub: var(--color-slate-400);
-  --pill-bg: var(--color-slate-900);
-  --pill-text: var(--color-blue-soft);
-  --pill-border: var(--color-slate-700);
+  --tag-alt-text: var(--color-ni-slate-800);
+  --tag-alt-border: var(--color-ni-slate-300);
 
-   Libro abierto 
-  --page-bg: var(--color-slate-800);
-  --page-border: var(--color-slate-700);
-  --header-bg: rgba(15, 23, 42, 0.85);
-  --header-border: var(--color-slate-700);
-  --separator: var(--color-slate-600);
-  --folio-title: var(--color-blue-sky);
-  --button-bg: #1e3a5f;
-  --button-text: var(--color-blue-soft);
-  --button-border: #2b5c8a;
-  --button-hover-bg: #274b7a;
-  --button-active-bg: #2b5c8a;
-  --scroll-track: var(--color-slate-900);
-  --scroll-thumb: var(--color-slate-600);
-  --scroll-thumb-hover: var(--color-blue-bright);
 
-   Páginas 
-  --panel-subtitle: var(--color-blue-bright);
-  --panel-title: var(--color-slate-100);
-  --panel-ornament: var(--color-slate-500);
-  --panel-filetag: var(--color-slate-400);
+  --title: var(--color-ni-midnight);
+  --title-accent: var(--color-ni-deep);
+  --divider: var(--color-ni-primary);
+  --author: var(--color-ni-slate-900);
+  --subtitle: var(--color-ni-navy);
+  --description: var(--color-ni-slate-600);
 
-   Índice 
-  --toc-hover-bg: #24324a;
-  --toc-hover-border: #2b5c8a;
-  --toc-number: #ffffff;
-  --toc-title: var(--color-slate-100);
-  --toc-summary: var(--color-slate-400);
-  --toc-page: #7b8aa3;
-  --toc-cloud: var(--color-blue-deep);
+  --bubble-bg: var(--color-ni-tint);
+  --bubble-border: rgba(33, 32, 84, 0.4);
+  --bubble-code: var(--color-ni-deep);
 
-  Puntos 
-  --dot-bg: var(--color-slate-600);
-  --dot-active: var(--color-blue-bright);
+  --disc-bg: var(--color-ni-sky);
+  --disc-hover: var(--color-ni-navy);
+  --action-text: var(--color-ni-slate-700);
+  --action-hover: var(--color-ni-navy);
+  --action-sub: var(--color-ni-white);
+  --pill-bg: var(--color-ni-tint);
+  --pill-text: var(--color-ni-navy);
+  --pill-border: var(--color-ni-slate-300);
 
-   Sobre mí 
-  --heading: var(--color-slate-100);
-  --paragraph: var(--color-slate-300);
-  --check-icon: var(--color-emerald);
-  --check-icon-fill: var(--color-slate-800);
-  --quote-bg: #2a2540;
-  --quote-text: var(--color-slate-300);
-  --quote-author: var(--color-slate-400);
-  --quote-cursor: var(--color-slate-100);
+    /* LIBRO ABIERTO: HOJA, CABECERA Y BOTONES  */
+  --page-bg: var(--color-ni-white);
+  --page-border: var(--color-ni-slate-200);
+  --header-bg: var(--color-ni-white);
+  --header-border: var(--color-ni-sky);
+  --separator: var(--color-ni-sky);
+  --folio-title: var(--color-ni-primary);
 
-   Desafíos 
-  --cloud-bg: #24324a;
-  --cloud-border: #3f5f8a;
-  --star-letter: var(--color-blue-sky);
-  --star-title: var(--color-slate-100);
-  --star-text: var(--color-slate-200);
-  --star-button: var(--color-blue-deep);
-  --star-button-text: #ffffff;
-  --star-button-border: var(--color-slate-800);
-  --star-button-hover: var(--color-blue-navy);
-  --star-focus: var(--color-blue-sky);
-  --pulse: rgba(56, 189, 248, 0.45);
+   /* Botones del libro cerrar, anterior, siguiente y contador de páginas */
+  --button-bg: var(--color-ni-tint);
+  --button-text: var(--color-ni-navy);
+  --button-border: var(--color-ni-soft);
+  --button-hover-bg: var(--color-ni-tint);
+  --button-active-bg: var(--color-ni-soft);
 
-   Stack 
-  --badge-bg: #172036;
-  --badge-text: var(--color-slate-100);
-  --badge-border: var(--color-slate-600);
-  --badge-check: var(--color-slate-500);
-  --badge-checked-bg: #0b3b2e;
-  --badge-checked-text: #ecfdf5;
-  --badge-checked-check: var(--color-emerald);
+  /* Barra de desplazamiento */
+  --scroll-track: var(--color-ni-slate-100);
+  --scroll-thumb: var(--color-ni-slate-200);
+  --scroll-thumb-hover: var(--color-ni-primary);
 
-  Selector de modos 
-  --switcher-active: var(--color-blue-deep);
-} */
+   /* PÁGINAS: ENCABEZADOS  */
+  --panel-subtitle: var(--color-ni-primary);
+  --panel-title: var(--color-ni-slate-950);
+  --panel-ornament: var(--color-ni-slate-400);
+  --panel-filetag: var(--color-ni-slate-400);
+
+  /*  ÍNDICE  */
+  --toc-hover-bg: var(--color-ni-tint);
+  --toc-hover-border: var(--color-ni-soft);
+  --toc-number: var(--color-ni-white);
+  --toc-title: var(--color-ni-slate-950);
+  --toc-summary: var(--color-ni-slate-900);
+  --toc-page: var(--color-ni-slate-900);
+  --toc-cloud: var(--color-ni-primary);
+
+  /* PUNTOS DE NAVEGACIÓN */
+  --dot-bg: var(--color-ni-slate-300);
+  --dot-active: var(--color-ni-primary);
+
+   /*  SOBRE MÍ */
+  --heading: var(--color-slate-950);
+  --paragraph: var(--color-ni-slate-700);
+  --check-icon: var(--color-ni-orange);
+  --check-icon-fill: var(--color-ni-white);
+/* frase que se escribe sola */
+  --quote-bg: #f6efb1;
+  --quote-text: var(--color-ni-slate-600);
+  --quote-author: var(--color-ni-slate-700);
+  --quote-cursor: var(--color-ni-slate-950);
+
+    /* DESAFÍOS TARJETAS SCRUM */
+  --border-card: var(--color-ni-slate-950);
+  --bg-gradient: linear-gradient(120deg, #1b2456 60%,#2e3c8e  88%, #5e6bb0 40%, #5b68b3  48%);
+  --bg-gradient-back: linear-gradient(120deg, #030514 30%, #0a0d28 88%,#5b618b  40%, #4c5179 78%);
+  --text-title: var(--color-ni-slate-200);
+  --text-front: var(--color-blue-midnight);
+   /* STACK DE HERRAMIENTAS  */
+  --badge-bg:var(--color-ni-paper);
+  --badge-text: var(--color-ni-slate-900);
+  --badge-border: var(--color-ni-slate-300);
+  --badge-check: var(--color-ni-slate-400);
+  --badge-checked-bg: var(--color-ni-orange-soft);
+  --badge-checked-text: var(--color-ni-slate-900);
+  --badge-checked-check: var(--color-ni-orange-oscuro);
+
+  /* habilidades blandas */
+   --skill-one: #0D1B68;
+   --skill-two: #172FBA;
+   --skill-three: #1C3AE3;
+   --skill-four: #6E81ED;
+   --skill-five: #97A4F2;
+
+  /* BOTONES PARA CAMBIAR DE MODO  */
+  --switcher-active: var(--color-ni-deep);
+} 

@@ -4,7 +4,7 @@
   --font-sans: "Inter", "Open Sans", sans-serif;   /*texto general*/
   --font-display: "Bebas Neue", sans-serif;   /*titulos*/
   --font-mono: "Fira Code", monospace;   /* antes no existía, la usa .action-label-sub */
-  --shadow-spine: inset -8px 0 16px -4px rgba(29, 34, 50, 0.45), 6px 0 14px -3px rgba(0, 0, 0, 0.35);   /*sombra lomo*/
+  --shadow-spine: inset -8px 0 16px 0px rgba(196, 196, 200, 0.45), 6px 0 14px 0px rgba(152, 152, 152, 0.35);   /*sombra lomo*/
 }
 
 *,

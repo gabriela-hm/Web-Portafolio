@@ -9,7 +9,7 @@
   z-index: 2;
   border-radius: 8px 0px 20px 0px;
   border: 2px solid var(--book-border);
-  box-shadow: 0 25px 65px -80px rgba(15, 14, 13, 0.75), 0 0 45px var(--glow), -16px 0 30px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 25px 65px -80px rgba(126, 125, 123, 0.75), 0 0 45px var(--glow), -16px 0 30px rgba(128, 125, 125, 0.55);
   overflow: hidden;
   cursor: pointer;  /* cambia el cursos a manita dentro del libro */
   user-select: none;   /* impide que se seleccione el texto */
@@ -123,9 +123,7 @@
   display: block;
 }
 
-/* Colores de las ondas. Antes estaban en el HTML (fill="#bae6fd").
-   El CSS tiene prioridad sobre ese atributo, así que aquí las controlamos por modo.
-   path 1 = la más clara ... path 4 = la más oscura */
+
 .cover-wave-top path:nth-child(1),
 .cover-wave-bottom path:nth-child(1) {
   fill: var(--wave-1);
@@ -286,8 +284,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--color-emerald);
-  box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+  background: var( --dot-active);
+  box-shadow: var(--dot-bg);
   flex-shrink: 0;   /* le prohibe al elemento encogerse */
 }
 

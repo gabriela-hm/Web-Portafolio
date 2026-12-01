@@ -93,49 +93,5 @@ document.addEventListener("DOMContentLoaded", () => {
     
    
 
-    //-------------------------------------------------------------------------------------------------------
-    //ANIMACION CARTAS, BOTONES --FLUJO SECUENCIAL
-    const cards = document.querySelectorAll(".star-card");
-    const sequenceOrder = [0,1,2,3,4];
-    let stepIndex = 0;
-
-    //actualizar qué boton debe tener la animacion de movimiento
-    function updateActiveButton() {
-        cards.forEach((card, index) => {
-            const btn = card.querySelector(".star-flip-btn");
-            if (btn){
-                if (stepIndex < sequenceOrder.length && index === sequenceOrder[stepIndex]) {
-                    btn.classList.add("active-pulse");
-                } else {
-                    btn.classList.remove("active-pulse"); 
-                }
-            }
-        });
-    }
-
-    //inicializa el primer botón
-    updateActiveButton();
-
-    cards.forEach((card, index) => {
-        const btn = card.querySelector(".star-flip-btn");
-        if (!btn) return;
-
-        btn.addEventListener("click", () => {
-            // Voltear la tarjeta 
-            card.classList.toggle("is-flipped");
-
-            // Controlar el flujo secuencial 
-            if (stepIndex < sequenceOrder.length && index === sequenceOrder[stepIndex]) {
-                btn.classList.remove("active-pulse");
-                stepIndex++; 
-                
-                // Activar el siguiente botón si aún hay tarjetas pendientes
-                if (stepIndex < sequenceOrder.length) {
-                    updateActiveButton();
-                }
-            }
-        });
-    });
-
   
 });

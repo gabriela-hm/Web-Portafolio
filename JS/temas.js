@@ -2,9 +2,9 @@
 const themes = ["manana", "atardecer", "noche"];
 
 const themeNames = {
-  manana: "⛅",
-  atardecer: "🌞",
-  noche: "🌒"
+  manana: "img/boton-nubes.png",
+  atardecer: "Atardecer",
+  noche: "Noche"
 };
 
 // Nombre con el que se guarda la elección en el navegador
