@@ -163,7 +163,7 @@
    --skill-five: #5CD9FF;
 
   /* BOTONES PARA CAMBIAR DE MODO  */
-  --switcher-active: var(--color-blue-navy);
+  --switcher-active: var(--color-blue-sky);
 }
 
 
@@ -334,7 +334,7 @@ body[data-tema="atardecer"] {
    --skill-five: #F7C692;
 
   /* BOTONES PARA CAMBIAR DE MODO  */
-  --switcher-active: var(--color-orange-navy);
+  --switcher-active: var(--color-orange-sky);
 }
 
 
@@ -356,17 +356,17 @@ body[data-tema="noche"] {
   --color-ni-slate-600: #2C3EA5;
   --color-ni-slate-700: #223081;
   --color-ni-slate-800: #172688;
-  --color-ni-slate-900: #101B61;
-  --color-ni-slate-950: #0A1039;
+  --color-ni-slate-900: #131a48;
+  --color-ni-slate-950: #070c26;
 
   --color-ni-tint: #d6ddf4;
   --color-ni-soft: #b3b9cd;
   --color-ni-sky: #797e8e;
   --color-ni-bright: #2E5BFF;
-  --color-ni-primary: #002DD1;
-  --color-ni-deep: #0023A3;
-  --color-ni-navy: #001975;
-  --color-ni-midnight: #000F47;
+  --color-ni-primary: #0c2c9d;
+  --color-ni-deep: #0a2279;
+  --color-ni-navy: #0d1338;
+  --color-ni-midnight: #0b1133;
   --color-ni-orange: #e67b33;
   --color-ni-orange-soft: #F2BB97;
   --color-ni-orange-oscuro: #E36C1C;
@@ -432,9 +432,9 @@ body[data-tema="noche"] {
   --pill-border: var(--color-ni-slate-300);
 
     /* LIBRO ABIERTO: HOJA, CABECERA Y BOTONES  */
-  --page-bg: var(--color-ni-white);
+  --page-bg: #e3e7f5;
   --page-border: var(--color-ni-slate-200);
-  --header-bg: var(--color-ni-white);
+  --header-bg: #e3e7f5;
   --header-border: var(--color-ni-sky);
   --separator: var(--color-ni-sky);
   --folio-title: var(--color-ni-primary);
@@ -488,7 +488,7 @@ body[data-tema="noche"] {
   --text-title: var(--color-ni-slate-200);
   --text-front: var(--color-blue-midnight);
    /* STACK DE HERRAMIENTAS  */
-  --badge-bg:var(--color-ni-paper);
+  --badge-bg:var(--color-ni-white);
   --badge-text: var(--color-ni-slate-900);
   --badge-border: var(--color-ni-slate-300);
   --badge-check: var(--color-ni-slate-400);
@@ -504,5 +504,5 @@ body[data-tema="noche"] {
    --skill-five: #97A4F2;
 
   /* BOTONES PARA CAMBIAR DE MODO  */
-  --switcher-active: var(--color-ni-deep);
+  --switcher-active: var(--color-ni-slate-300);
 } 

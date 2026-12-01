@@ -3,8 +3,8 @@ const themes = ["manana", "atardecer", "noche"];
 
 const themeNames = {
   manana: "img/boton-nubes.png",
-  atardecer: "Atardecer",
-  noche: "Noche"
+  atardecer: "img/tarde.png",
+  noche: "img/noche.png"
 };
 
 // Nombre con el que se guarda la elección en el navegador
@@ -38,7 +38,12 @@ function buildSwitcher() {
     button.type = "button";
     button.className = "theme-button";
     button.dataset.theme = theme;
-    button.textContent = themeNames[theme];
+    
+
+    const image = document.createElement("img");
+    image.src = themeNames[theme];
+    image.alt = theme;
+    button.appendChild(image);
 
     // al hacer clic, cambia al modo de este botón
     button.addEventListener("click", function () {
