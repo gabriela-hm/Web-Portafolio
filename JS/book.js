@@ -1,11 +1,11 @@
 const SPREADS = [
   { id: "toc", title: "TABLA DE CONTENIDOS" },
   { id: "about", title: "SOBRE MÍ" },
-  { id: "skills", title: "MI CAJA DE HERRAMIENTAS" },
-  { id: "frontend1", title: "PROYECTOS FRONTEND 1/2" },
-  { id: "frontend2", title: "PROYECTOS FRONTEND 2/2" },
-  { id: "backend1", title: "PROYECTOS BACKEND 1/2" },
-  { id: "backend2", title: "PROYECTOS BACKEND 2/2" },
+  { id: "skills", title: " MI STACK DE HERRAMIENTAS" },
+  { id: "frontend1", title: "PROYECTO FRONTEND 1" },
+  { id: "frontend2", title: "PROYECTO FRONTEND 2" },
+  { id: "backend1", title: "PROYECTO BACKEND 1" },
+  { id: "backend2", title: "PROYECTO BACKEND 2" },
   { id: "contact", title: "SIGAMOS CONSTRUYENDO" },
 ];
 

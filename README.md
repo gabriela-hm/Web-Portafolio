@@ -7,6 +7,7 @@ Deploy: [Link del deployment ](https://gabriela-hm.github.io/Web-Portafolio/)
 
 1. colores, contrastes, accesibilidad
 
-# Stack herramientas
+# proyectos
 
-1. habilidades blandas
+1. calificación del project y feedback
+2. individual / grupal: button

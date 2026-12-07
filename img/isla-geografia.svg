@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -160 200 270">
+<style>
+@keyframes pulso { 0%,100%{opacity:.15} 50%{opacity:.5} }
+@keyframes ola { 0%,100%{transform:translateX(0)} 50%{transform:translateX(3px)} }
+#haz-faro { animation: pulso 2s infinite; }
+#mar { animation: ola 3s ease-in-out infinite; }
+</style>
+<g id="base-isla">
+<polygon points="-80,0 0,40 80,0 70,45 40,60 30,95 0,70 -35,85 -65,40" fill="#8a6a48"/><polygon points="-80,0 0,40 -35,85 -65,40" fill="#6f5238"/><polygon points="0,40 80,0 70,45 40,60 30,95 0,70" fill="#a37e57"/>
+<rect x="56" y="8" width="8" height="70" fill="#d6f2ff" opacity=".85"/><ellipse cx="60" cy="80" rx="8" ry="3" fill="#fff" opacity=".7"/>
+<polygon points="-80,0 0,-40 80,0 0,40" fill="#9bd6bd" stroke="#9bd6bd" stroke-width="8" stroke-linejoin="round"/><polygon points="-80,0 0,-40 80,0 0,40" fill="none" stroke="#e6fff4" stroke-width="1.5" opacity=".6"/>
+<ellipse cx="6" cy="14" rx="55" ry="15" fill="#000" opacity=".15"/>
+</g>
+<g id="montanas">
+<polygon points="-60,-18 -38,-62 -14,-18" fill="#8d98a8"/><polygon points="-38,-62 -14,-18 -30,-18" fill="#6f7b8c"/><polygon points="-48,-40 -38,-62 -28,-40" fill="#fff"/>
+<polygon points="-30,-18 -8,-46 12,-18" fill="#9aa4b2"/><polygon points="-18,-34 -8,-46 2,-34" fill="#fff"/>
+<rect x="-41" y="-44" width="5" height="26" fill="#cfeeff"/><path d="M-38 -16 C-38 0 -52 6 -66 8" fill="none" stroke="#5bbcf0" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="casa-explorador">
+<polygon points="-24,0 0,12 0,-16 -24,-28" fill="#c9a06a"/><polygon points="0,12 24,0 24,-28 0,-16" fill="#a67c4a"/>
+<polygon points="-28,-28 0,-14 28,-28 0,-56" fill="#d9534f"/><polygon points="0,-14 28,-28 0,-56" fill="#b9403d"/><rect x="10" y="-52" width="6" height="14" fill="#8a5a3a"/>
+<polygon points="-18,-6 -9,-1 -9,-10 -18,-15" fill="#ffe27a"/><polygon points="6,2 16,-3 16,-16 6,-11" fill="#6b4a2f"/>
+</g>
+<g id="mar"><ellipse cx="50" cy="8" rx="22" ry="8" fill="#4aa8d8"/><path d="M36 8 q6 -3 12 0 t12 0" fill="none" stroke="#e8f8fb" stroke-width="2"/></g>
+<g id="faro">
+<polygon points="44,6 58,6 55,-46 47,-46" fill="#fff6e8"/><polygon points="51,6 58,6 55,-46 51,-46" fill="#e2d8c6"/><rect x="46" y="-32" width="10" height="8" fill="#d9534f"/><rect x="45" y="-14" width="12" height="8" fill="#d9534f"/><rect x="45" y="-55" width="12" height="9" fill="#ffe27a"/><polygon points="43,-55 51,-69 59,-55" fill="#d9534f"/>
+<path id="haz-faro" d="M58 -50 L100 -60 L100 -40Z" fill="#fff3b0"/>
+</g>
+<g id="globo"><line x1="-50" y1="22" x2="-50" y2="12" stroke="#7a5a3a" stroke-width="2"/><circle cx="-50" cy="4" r="11" fill="#4aa8d8"/><path d="M-56 1 q4 -6 8 -2 q-2 7 -8 6z M-48 7 q4 -2 5 2 q-2 3 -5 1z" fill="#5fc27a"/></g>
+</svg>

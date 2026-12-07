@@ -27,6 +27,7 @@
   --color-emerald: #10b981;
   --color-emerald-soft: #E8FDF6;
   --color-menta-oscuro: #059669;
+  --color-emerald-2: #7fe5c3;
 
 
   /* FONDO DE LA PÁGINA */
@@ -162,6 +163,27 @@
    --skill-four: #2ECEFF;
    --skill-five: #5CD9FF;
 
+   /* PROYECTOS */
+
+   /* frontend 1 */
+
+    /* tematicas */
+   --text-topi:var(--color-slate-400);
+
+   /* carousel */
+  
+   
+   /* tecnologias */
+   --stack-project-bg: var(--color-paper);
+   --stack-project-text: var(--color-slate-950);
+   --stack-project-checked: var(--color-emerald-2);
+
+   /* deploy */
+   --text-deploy: var(--color-slate-950);
+   --border-deploy: var(--color-blue-primary);
+   --shadow-deploy: var(--color-blue-primary);
+
+
   /* BOTONES PARA CAMBIAR DE MODO  */
   --switcher-active: var(--color-blue-sky);
 }
@@ -198,6 +220,7 @@ body[data-tema="atardecer"] {
   --color-blue: #1D5FD7;
   --color-blue-soft: #E9EFFC;
   --color-blue-oscuro: #143F90;
+  --color-blue-2: #afc5f5;
 
 
    /* FONDO DE LA PÁGINA */
@@ -332,6 +355,25 @@ body[data-tema="atardecer"] {
    --skill-three: #F09A3E;
    --skill-four:#F4B067 ;
    --skill-five: #F7C692;
+
+     /* PROYECTOS */
+
+   /* frontend 1 */
+
+    /* tematicas */
+   --text-topi:var(--color-or-slate-400);
+
+   /* carousel */
+  
+   /* tecnologias */
+   --stack-project-bg: var(--color-or-paper);
+   --stack-project-text: var(--color-or-slate-950);
+   --stack-project-checked: var(--color-blue-2);
+
+   /* deploy */
+   --text-deploy: var(--color-or-slate-900);
+   --border-deploy: var(--color-orange-primary);
+   --shadow-deploy: var(--color-orange-primary);
 
   /* BOTONES PARA CAMBIAR DE MODO  */
   --switcher-active: var(--color-orange-sky);
@@ -505,4 +547,7 @@ body[data-tema="noche"] {
 
   /* BOTONES PARA CAMBIAR DE MODO  */
   --switcher-active: var(--color-ni-slate-300);
+
+  /* PROYE */
+
 } 
