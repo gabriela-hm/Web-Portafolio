@@ -12,7 +12,9 @@
     <link rel="stylesheet" href="css/indice.css">
     <link rel="stylesheet" href="css/sobremi.css">
     <link rel="stylesheet" href="css/stack.css">
+    <link rel="stylesheet" href="css/project.css">
     <link rel="stylesheet" href="css/frontend1.css">
+    <link rel="stylesheet" href="css/frontend2.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -21,7 +23,7 @@
     <script src="JS/book.js" defer></script>
     <script src="JS/sobremi.js" defer></script>
     <script src="JS/stack.js" defer></script>
-    <script src="JS/frontend1.js" defer></script>
+    <script src="JS/project.js" defer></script>
     <script src="JS/temas.js" defer></script>
 
 
@@ -500,7 +502,6 @@
                             <div>
                                 <span class="panel-subtitle">Capítulo 03</span>
                                 <h2 class="panel-title">YUYAY</h2>
-
                             </div>
                             <span class="panel-filetag">README.md</span>
                         </div>
@@ -535,7 +536,7 @@
                                     sube poco a poco: más parejas de cartas, tableros más grandes y menos tiempo.</p>
                             </div>
                             <h4 class="h4-stack">Tecnologías</h4>
-                            <div class="stack-project" id="tecnologias">
+                            <div class="stack-project stack-technologies">
                                 <label class="stack-p">
                                     <input type="radio" name="stack-p" checked="">
                                     <span class="name-stack">HTML</span>
@@ -666,10 +667,159 @@
                                     </div>
                                 </div>
                             </div>
+                            <!-- feedback -->
+                            <h4 class="h4-stack h4-feedback">¿Qué opinas de este proyecto?</h4>
+                            <form id="form-feedback" class="container_chat_bot" action="https://forminit.com/f/274qovcciqn" method="POST" enctype="multipart/form-data">
+                                <div class="container-chat-options">
+                                    <div class="chat feedback-box">
+                                        <!-- Correo de quien envía -->
+                                        <div class="chat-email">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18"
+                                                viewBox="0 0 24 24">
+                                                <path fill="none" stroke="currentColor" stroke-linecap="round"
+                                                    stroke-linejoin="round" stroke-width="2"
+                                                    d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm0 0l9 6l9-6">
+                                                </path>
+                                            </svg>
+                                            <input type="email" name="fi-sender-email" placeholder="Tu correo..." required />
+                                        </div>
+
+                                        <div class="chat-bot">
+                                            <textarea id="chat_bot" name="fi-text-message" placeholder="Escribe tu feedback..."
+                                                required></textarea>
+                                        </div>
+
+                                        
+                                        <div class="extra" id="link-panel">
+                                            <input type="url" name="fi-url-enlace" placeholder="Pega un enlace (opcional)" />
+                                        </div>
+                                        <div class="rating-panel" id="rating-panel">
+                                            <div class="stars">
+                                                <button type="button" class="star" data-valor="1" aria-label="1 estrella">★</button>
+                                                <button type="button" class="star" data-valor="2" aria-label="2 estrellas">★</button>
+                                                <button type="button" class="star" data-valor="3" aria-label="3 estrellas">★</button>
+                                                <button type="button" class="star" data-valor="4" aria-label="4 estrellas">★</button>
+                                                <button type="button" class="star" data-valor="5" aria-label="5 estrellas">★</button>
+                                                <input type="hidden" id="score" name="fi-rating-score" disabled />
+                                            </div>
+                                        </div>
+                                        <p class="file-name" id="file-name"></p>
+                                        <input type="file" name="fi-file-attachment" id="input-file" hidden />
+                                        <p class="status-message" id="status-message"></p>
+                                        <div class="options">
+                                            <div class="btns-add">
+                                                <!-- Adjuntar -->
+                                                <button type="button" id="btn-clip" title="Adjuntar archivo">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                                                        viewBox="0 0 24 24">
+                                                        <path fill="none" stroke="currentColor" stroke-linecap="round"
+                                                            stroke-linejoin="round" stroke-width="2"
+                                                            d="M7 8v8a5 5 0 1 0 10 0V6.5a3.5 3.5 0 1 0-7 0V15a2 2 0 0 0 4 0V8">
+                                                        </path>
+                                                    </svg>
+                                                </button>
+                                                <button type="button" id="btn-link" title="Agregar enlace">
+                                                    <svg viewBox="0 0 24 24" height="20" width="20"
+                                                        xmlns="http://www.w3.org/2000/svg">
+                                                        <path
+                                                            d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10s-4.477 10-10 10m-2.29-2.333A17.9 17.9 0 0 1 8.027 13H4.062a8.01 8.01 0 0 0 5.648 6.667M10.03 13c.151 2.439.848 4.73 1.97 6.752A15.9 15.9 0 0 0 13.97 13zm9.908 0h-3.965a17.9 17.9 0 0 1-1.683 6.667A8.01 8.01 0 0 0 19.938 13M4.062 11h3.965A17.9 17.9 0 0 1 9.71 4.333A8.01 8.01 0 0 0 4.062 11m5.969 0h3.938A15.9 15.9 0 0 0 12 4.248A15.9 15.9 0 0 0 10.03 11m4.259-6.667A17.9 17.9 0 0 1 15.973 11h3.965a8.01 8.01 0 0 0-5.648-6.667"
+                                                            fill="currentColor"></path>
+                                                    </svg>
+                                                </button>
+                                                <button type="button" id="btn-rating" title="Calificar proyecto">
+                                                    <svg viewBox="0 0 24 24" height="20" width="20"
+                                                        xmlns="http://www.w3.org/2000/svg">
+                                                        <path
+                                                            d="m12 2.4 2.86 5.79 6.39.93-4.63 4.51 1.09 6.37L12 17 6.29 20l1.09-6.37-4.63-4.51 6.39-.93z"
+                                                            fill="none" stroke="currentColor" stroke-linecap="round"
+                                                            stroke-linejoin="round" stroke-width="1.8">
+                                                        </path>
+                                                    </svg>
+                                                </button>
+                                            </div>
+
+                                            <!-- Enviar -->
+                                            <button type="submit" class="btn-submit" aria-label="Enviar feedback"
+                                                title="Enviar feedback">
+                                                <i>
+                                                    <svg viewBox="0 0 512 512">
+                                                        <path fill="currentColor"
+                                                            d="M473 39.05a24 24 0 0 0-25.5-5.46L47.47 185h-.08a24 24 0 0 0 1 45.16l.41.13l137.3 58.63a16 16 0 0 0 15.54-3.59L422 80a7.07 7.07 0 0 1 10 10L226.66 310.26a16 16 0 0 0-3.59 15.54l58.65 137.38c.06.2.12.38.19.57c3.2 9.27 11.3 15.81 21.09 16.25h1a24.63 24.63 0 0 0 23-15.46L478.39 64.62A24 24 0 0 0 473 39.05">
+                                                        </path>
+                                                    </svg>
+                                                </i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
 
                         </div>
                     </div>
 
+                    <!-- FRONTEND 2 -->
+                    <div class="book-panel" id="panel-frontend2">
+                        <div class="panel-header">
+                            <div>
+                                <span class="panel-subtitle">Capítulo 4</span>
+                                <h2 class="panel-title">PLANIFICADOR DE TAREAS</h2>
+                            </div>
+                            <span class="panel-filetag">fetch('./project-data')</span>
+                        </div>
+                        <div class="comic-box">
+                            <div class="description-project">
+                                <p>Un planificador de tareas personal donde la productividad se encuentra con el arte: organizo pendientes por prioridad, categoría y fecha, sigo el progreso en tiempo real y disfruto de una galería de pinturas impresionantes que acompañan cada jornada.</p>
+                                <p> Vistazo a la galería:</p>
+                            </div>
+                            <div class="galery-row">
+                                <div class="galery">
+                                    <img src="img/Moonlit Lake, White Mountains (1894).jpg" alt="pintura Moonlit Lake">
+                                    <div class="galery-content">
+                                        <p class="galery-title">Moonlit Lake</p>
+                                        <p class="galery-description">La composición articula un fuerte claroscuro luminista en el que el resplandor plateado del astro se refleja verticalmente sobre el agua tranquila</p>
+                                    </div>
+                                </div>
+                                <div class="galery">
+                                    <img src="img/Midsummer’s Eve..jpg" alt="pintura Midsummer’s">
+                                    <div class="galery-content">
+                                        <p class="galery-title">Midsummer’s Eve</p>
+                                        <p class="galery-description">Representa a peregrinos enfermos reposando en la tumba de Santa Elena con la esperanza de sanar. Conservada en la Galería Nacional de Dinamarca</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <h4 class="h4-stack">Tecnologías</h4>
+                            <div class="stack-project stack-technologies">
+                                <label class="stack-p">
+                                    <input type="radio" name="stack-p" checked="">
+                                    <span class="name-stack">HTML</span>
+                                </label>
+                                <label class="stack-p">
+                                    <input type="radio" name="stack-p">
+                                    <span class="name-stack">CSS</span>
+                                </label>
+                                <label class="stack-p">
+                                    <input type="radio" name="stack-p">
+                                    <span class="name-stack">JS</span>
+                                </label>
+                                <label class="stack-p">
+                                    <input type="radio" name="stack-p">
+                                    <span class="name-stack">Bootstrap</span>
+                                </label>
+                                <label class="stack-p">
+                                    <input type="radio" name="stack-p">
+                                    <span class="name-stack">Cally</span>
+                                </label>
+                            </div>
+                            <h4 class="h4-stack">Recursos</h4>
+                            <div class="stack-project">
+                                <label class="stack-p">
+                                    <input type="radio" name="recursos-p">
+                                    <span class="name-stack">Artvee</span>
+                                </label>
+                            </div>
+                            
+                        </div>
+                    </div>
 
 
 

@@ -170,9 +170,6 @@
     /* tematicas */
    --text-topi:var(--color-slate-400);
 
-   /* carousel */
-  
-   
    /* tecnologias */
    --stack-project-bg: var(--color-paper);
    --stack-project-text: var(--color-slate-950);
@@ -183,7 +180,14 @@
    --border-deploy: var(--color-blue-primary);
    --shadow-deploy: var(--color-blue-primary);
 
+   /* terminal */
+   --link-terminal: var(--color-blue-primary);
 
+  /* feedback */
+   --star-bg: var(--color-blue-bright);
+
+  /* frontend 2 */
+  --galery-bg: var(--color-slate-900);
   /* BOTONES PARA CAMBIAR DE MODO  */
   --switcher-active: var(--color-blue-sky);
 }
@@ -327,7 +331,7 @@ body[data-tema="atardecer"] {
   --check-icon: var(--color-blue);
   --check-icon-fill: var(--color-or-white) ;
   /* frase que se escribe sola */
-  --quote-bg: #EFE9F4;
+  --quote-bg: #ecd8fd;
   --quote-text: var(--color-or-slate-600);
   --quote-author: var(--color-or-slate-700);
   --quote-cursor: var(--color-or-slate-950);
@@ -374,6 +378,15 @@ body[data-tema="atardecer"] {
    --text-deploy: var(--color-or-slate-900);
    --border-deploy: var(--color-orange-primary);
    --shadow-deploy: var(--color-orange-primary);
+
+    /* terminal */
+   --link-terminal: var(--color-orange-primary);
+
+ /* feedback */
+   --star-bg: var(--color-orange-bright);
+
+  /* frontend 2 */
+  --galery-bg: var(--color-or-slate-900);
 
   /* BOTONES PARA CAMBIAR DE MODO  */
   --switcher-active: var(--color-orange-sky);
@@ -516,9 +529,9 @@ body[data-tema="noche"] {
   --heading: var(--color-slate-950);
   --paragraph: var(--color-ni-slate-700);
   --check-icon: var(--color-ni-orange);
-  --check-icon-fill: var(--color-ni-white);
+  --check-icon-fill: var(--page-bg);
 /* frase que se escribe sola */
-  --quote-bg: #f6efb1;
+  --quote-bg: #f1f1d4;
   --quote-text: var(--color-ni-slate-600);
   --quote-author: var(--color-ni-slate-700);
   --quote-cursor: var(--color-ni-slate-950);
@@ -545,9 +558,36 @@ body[data-tema="noche"] {
    --skill-four: #6E81ED;
    --skill-five: #97A4F2;
 
+  /* PROYECTOS */
+
+   /* frontend 1 */
+
+    /* tematicas */
+   --text-topi:var(--color-ni-slate-400);
+
+   /* carousel */
+  
+   /* tecnologias */
+   --stack-project-bg: var(--color-ni-slate-50);
+   --stack-project-text: var(--color-ni-slate-950);
+   --stack-project-checked: var(--color-ni-orange-soft);
+
+   /* deploy */
+   --text-deploy: var(--color-ni-slate-900);
+   --border-deploy: var(--color-ni-primary);
+   --shadow-deploy: var(--color-ni-primary);
+
+    /* terminal */
+   --link-terminal: var(--color-ni-bright);
+
+   /* feedback */
+   --star-bg: var(--color-ni-bright);
+
+   /* frontend 2 */
+  --galery-bg: var(--color-ni-slate-900);
+
   /* BOTONES PARA CAMBIAR DE MODO  */
   --switcher-active: var(--color-ni-slate-300);
 
-  /* PROYE */
 
 } 

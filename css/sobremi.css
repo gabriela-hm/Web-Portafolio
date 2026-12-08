@@ -141,7 +141,7 @@
   height: 20px;
   flex-shrink: 0;        /* Evita que el icono se comprima si el texto es largo */
   color: var(--check-icon);
-  fill: var(--check-icon-fill);   /* antes estaba en el HTML (fill="var(--color-white)") */
+  fill: var(--check-icon-fill);  
 }
 
 /* filosofia, frase */

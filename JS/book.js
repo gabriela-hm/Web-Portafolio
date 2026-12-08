@@ -102,7 +102,7 @@ function updateView() {
   document.querySelectorAll(".book-panel").forEach((panel) => {
     panel.classList.remove("active");
   });
-// Obtiene los datos actual y muestra su panel correspondiente
+  // Obtiene los datos actual y muestra su panel correspondiente
   const current = SPREADS[currentSpreadIdx];
   const activePanel = document.getElementById(`panel-${current.id}`);
   if (activePanel) {
@@ -124,6 +124,11 @@ function updateView() {
   document.querySelectorAll(".dot-item").forEach((dot, idx) => {
     dot.classList.toggle("active", idx === currentSpreadIdx);
   });
+
+  //avisa a otros scripts que hoja quedo activa
+  document.dispatchEvent(
+    new CustomEvent("book:pageChanged", { detail: {activePanel}})
+  );
 }
 
 // Salta directamente a una página específica
@@ -171,7 +176,7 @@ document.addEventListener("keydown", (e) => {
     }
     return;
   }
-//Navega hacia adelante con la flecha derecha, hacia atrás con la izquierda, o cierra con Escape
+  //Navega hacia adelante con la flecha derecha, hacia atrás con la izquierda, o cierra con Escape
   if (e.key === "ArrowRight" && currentSpreadIdx < SPREADS.length - 1) {
     currentSpreadIdx++;
     updateView();
