@@ -48,19 +48,27 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 //CAROUSEL
-const projectCarousel = document.getElementById("carouselP");
+function initCarousel(root = document){
+  const carousels = root.querySelectorAll(".project-carousel");
 
-if (projectCarousel) {
-  const slides = Array.from(projectCarousel.querySelectorAll(".project-carousel__slide"));
-  const previousButton = projectCarousel.querySelector(".project-carousel__control--prev");
-  const nextButton = projectCarousel.querySelector(".project-carousel__control--next");
-  let activeIndex = slides.findIndex((slide) => slide.classList.contains("is-active"));
+  carousels.forEach((carousel) => {
+    if (carousel.dataset.carouselInit === "true") return;
 
-  if (slides.length > 0 && previousButton && nextButton) {
+    const slides = Array.from(carousel.querySelectorAll(".project-carousel__slide"));
+    const previousButton = carousel.querySelector(".project-carousel__control--prev");
+    const nextButton = carousel.querySelector(".project-carousel__control--next");
+
+    if (slides.length === 0 || !previousButton || !nextButton) return;
+
+    let activeIndex = slides.findIndex((slide) => slide.classList.contains("is-active"));
     if (activeIndex === -1) {
       activeIndex = 0;
-      slides[activeIndex].classList.add("is-active");
+      slides[0].classList.add("is-active");
     }
+    //slide activo al arrancar
+    slides.forEach((slide, idx) => {
+      slide.classList.toggle("is-active", idx === activeIndex);
+    });
 
     const showSlide = (nextIndex) => {
       slides[activeIndex].classList.remove("is-active");
@@ -70,146 +78,216 @@ if (projectCarousel) {
 
     previousButton.addEventListener("click", () => showSlide(activeIndex - 1));
     nextButton.addEventListener("click", () => showSlide(activeIndex + 1));
-  }
+    
+    carousel.dataset.carouselInit = true;
+  });
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  initCarousel();
+})
+
+//hoja activa desde book
+document.addEventListener("book:pageChanged", (event) => {
+  initCarousel(event.detail?.activePanel || document);
+});
 
 
 //TERMINAL ENLACE REPOSITORIO
-const url = "https://github.com/gabriela-hm/Juego-Memoria.git";
-const command = ` ${url}`;
-const enlace = document.getElementById("enlace");
-const btnCopiar = document.getElementById("btnCopiar");
-let i = 0;
+let repoTypeWriterTimer = null;
 
-function write(){
-  if(i < url.length) {
-    enlace.textContent += url.charAt(i);
-    i++;
-    setTimeout(write, 60);
+function terminal(container = document) {
+  if (repoTypeWriterTimer) {
+    clearTimeout(repoTypeWriterTimer);
+    repoTypeWriterTimer = null;
+  }
+
+  const url = container.querySelector(".repo-link, #enlace");
+  const btnCopiar = container.querySelector(".copy-toggle, .copy_toggle, #btnCopiar");
+  if (!url) return;
+
+  const enlace = (url.getAttribute("href") || "").trim();
+  if (!enlace) return;
+
+  url.textContent = "";
+  let i = 0;
+
+  function write() {
+    if (i < enlace.length) {
+      url.textContent += enlace.charAt(i);
+      i++;
+      repoTypeWriterTimer = setTimeout(write, 60);
+    } else {
+      repoTypeWriterTimer = null;
+    }
+  }
+
+  write();
+
+  if (btnCopiar && !btnCopiar.dataset.copyBound) {
+    btnCopiar.dataset.copyBound = "true";
+    btnCopiar.addEventListener("click", async () => {
+      const currentHref = (url.getAttribute("href") || "").trim();
+      const textToCopy = `git clone ${currentHref}`;
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        btnCopiar.title = "Comando copiado";
+      } catch (error) {
+        console.error("No se pudo copiar el comando del repositorio", error);
+        btnCopiar.title = "No se pudo copiar el comando";
+      }
+    });
   }
 }
 
-enlace.href = url;
-write();
-
-btnCopiar.addEventListener("click", async function () {
-  try {
-    await navigator.clipboard.writeText(command);
-    btnCopiar.title = "Comando copiado";
-  } catch (error) {
-    console.error("No se pudo copiar el comando del repositorio.", error);
-    btnCopiar.title = "No se pudo copiar el comando";
-  }
+document.addEventListener("book:pageChanged", (event) => {
+  terminal(event.detail?.activePanel || document);
 });
 
+document.addEventListener("DOMContentLoaded", () => {
+  const panelInicial = document.querySelector(".book-panel.active");
+  terminal(panelInicial);
+});
 
 //FEEDBACK
-const btnClip = document.getElementById("btn-clip");
-const btnLink = document.getElementById("btn-link");
-const btnRating = document.getElementById("btn-rating");
-const inputFile = document.getElementById("input-file");
-const fileName = document.getElementById("file-name");
-const linkPanel = document.getElementById("link-panel");
-const ratingPanel = document.getElementById("rating-panel");
-const stars = ratingPanel.querySelectorAll(".star");
-const score = document.getElementById("score");
-const form = document.getElementById("form-feedback");
-const statusMessage = document.getElementById("status-message");
-const btnSubmit = form.querySelector(".btn-submit")
-
 const MAX_FILE_SIZE_MB = 10;
 
-function setStatus(message, state = "") {
-  statusMessage.textContent = message;
-  statusMessage.className = "status-message";
+function initFeedbackForms(root = document) {
+  const forms = root.querySelectorAll("form.form-feedback, form.container_chat_bot, #form-feedback");
 
-  if (state) {
-    statusMessage.classList.add("is-" + state);
-  }
+  forms.forEach((form) => {
+    if (form.dataset.feedbackBound === "true") return;
+
+    const btnClip = form.querySelector(".btn-clip, #btn-clip");
+    const btnLink = form.querySelector(".btn-link, #btn-link");
+    const btnRating = form.querySelector(".btn-rating, #btn-rating");
+    const inputFile = form.querySelector(".input-file, #input-file");
+    const fileName = form.querySelector(".file-name, #file-name");
+    const linkPanel = form.querySelector(".link-panel, #link-panel");
+    const ratingPanel = form.querySelector(".rating-panel, #rating-panel");
+    const stars = ratingPanel ? ratingPanel.querySelectorAll(".star") : [];
+    const score = form.querySelector(".score, #score");
+    const statusMessage = form.querySelector(".status-message, #status-message");
+    const btnSubmit = form.querySelector(".btn-submit");
+
+    if (!btnSubmit || !statusMessage) return;
+
+    let statusTimer = null;
+
+    function setStatus(message, state = "") {
+      statusMessage.textContent = message;
+      statusMessage.className = "status-message";
+
+      if (state) {
+        statusMessage.classList.add("is-" + state);
+      }
+    }
+
+    if (btnClip && inputFile) {
+      btnClip.addEventListener("click", () => {
+        inputFile.click();
+      });
+
+      inputFile.addEventListener("change", () => {
+        const file = inputFile.files[0];
+
+        if (file && file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
+          alert(`The file is too large (maximum ${MAX_FILE_SIZE_MB}MB)`);
+          inputFile.value = "";
+          if (fileName) fileName.textContent = "";
+          return;
+        }
+
+        if (fileName) {
+          fileName.textContent = file ? `📎${file.name}` : "";
+        }
+      });
+    }
+
+    if (btnLink && linkPanel) {
+      btnLink.addEventListener("click", () => {
+        linkPanel.classList.toggle("visible");
+        btnLink.classList.toggle("activo");
+        if (ratingPanel) ratingPanel.classList.remove("visible");
+        if (btnRating) btnRating.classList.remove("activo");
+      });
+    }
+
+    if (btnRating && ratingPanel) {
+      btnRating.addEventListener("click", () => {
+        ratingPanel.classList.toggle("visible");
+        btnRating.classList.toggle("activo");
+        if (linkPanel) linkPanel.classList.remove("visible");
+        if (btnLink) btnLink.classList.remove("activo");
+      });
+    }
+
+    stars.forEach((star) => {
+      star.addEventListener("click", () => {
+        const rating = star.dataset.valor;
+        if (score) {
+          score.value = rating;
+          score.disabled = false;
+        }
+
+        stars.forEach((item) => {
+          item.classList.toggle("activa", Number(item.dataset.valor) <= Number(rating));
+        });
+      });
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      if (statusTimer) {
+        clearTimeout(statusTimer);
+        statusTimer = null;
+      }
+
+      btnSubmit.disabled = true;
+      setStatus("Sending...", "sending");
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+        });
+
+        if (response.ok) {
+          setStatus("Gracias por tu feedback!", "success");
+          form.reset();
+          if (fileName) fileName.textContent = "";
+          if (linkPanel) linkPanel.classList.remove("visible");
+          if (btnLink) btnLink.classList.remove("activo");
+          if (ratingPanel) ratingPanel.classList.remove("visible");
+          if (btnRating) btnRating.classList.remove("activo");
+          stars.forEach((item) => item.classList.remove("activa"));
+          if (score) {
+            score.value = "";
+            score.disabled = true;
+          }
+        } else {
+          setStatus("No se pudo enviar, inténtalo de nuevo", "error");
+        }
+      } catch (error) {
+        setStatus("Error de conexión. Inténtelo de nuevo", "error");
+      }
+
+      btnSubmit.disabled = false;
+
+      statusTimer = setTimeout(() => {
+        setStatus("");
+      }, 5000);
+    });
+
+    form.dataset.feedbackBound = "true";
+  });
 }
 
-btnClip.addEventListener("click", function () {
-  inputFile.click();
+document.addEventListener("DOMContentLoaded", () => {
+  initFeedbackForms();
 });
 
-inputFile.addEventListener("change", function() {
-  const file = inputFile.files[0];
-
-  if (file && file.size > MAX_FILE_SIZE_MB * 1024 * 1024) {
-    alert("The file is too large (maximum " + MAX_FILE_SIZE_MB + "MB)");
-    inputFile.value = "";
-    fileName.textContent = "";
-    return;
-  }
-
-  if (file) {
-    fileName.textContent = "📎" + file.name;
-  } else {
-    fileName.textContent = "";
-  }
-});
-
-btnLink.addEventListener("click", function () {
-  linkPanel.classList.toggle("visible");
-  btnLink.classList.toggle("activo");
-  ratingPanel.classList.remove("visible");
-  btnRating.classList.remove("activo");
-});
-
-btnRating.addEventListener("click", function () {
-  ratingPanel.classList.toggle("visible");
-  btnRating.classList.toggle("activo");
-  linkPanel.classList.remove("visible");
-  btnLink.classList.remove("activo");
-});
-
-stars.forEach(function (star) {
-  star.addEventListener("click", function () {
-    const rating = star.dataset.valor;
-    score.value = rating;
-    score.disabled = false;
-
-    stars.forEach(function (item) {
-      item.classList.toggle("activa", Number(item.dataset.valor) <= Number(rating));
-    });
-  });
-});
-
-form.addEventListener("submit", async function (event) {
-  event.preventDefault();
-
-  btnSubmit.disabled = true;
-  setStatus("Sending...", "sending");
-
-  try {
-    const response = await fetch(form.action, {
-      method: "POST",
-      body: new FormData(form),
-    });
-
-    if (response.ok) {
-      setStatus("Gracias por tu feedback!", "success");
-      form.reset();
-      fileName.textContent = "";
-      linkPanel.classList.remove("visible");
-      btnLink.classList.remove("activo");
-      ratingPanel.classList.remove("visible");
-      btnRating.classList.remove("activo");
-      stars.forEach(function (item) {
-        item.classList.remove("activa");
-      });
-      score.value = "";
-      score.disabled = true;
-    } else {
-      setStatus("No se puedo enviar intentalo de nuevo", "error");
-    }
-  } catch (error) {
-    setStatus("Error de conexión. Inténtelo de nuevo", "error");
-  }
-
-  btnSubmit.disabled = false;
-
-  setTimeout(function () {
-    setStatus("");
-  }, 5000);
+document.addEventListener("book:pageChanged", (event) => {
+  initFeedbackForms(event.detail?.activePanel || document);
 });

@@ -73,8 +73,9 @@
 .project-carousel__slide img {
   display: block;
   width: 100%;
-  height: 300px;
-  object-fit: cover;
+  height: 360px;
+  object-fit: contain;
+  margin: 0 auto;
 }
 
 .project-carousel__caption {
@@ -96,7 +97,7 @@
 
 .project-carousel__control {
   position: absolute;
-  top: 150px;
+  top: 180px;
   transform: translateY(-50%);
   border: 0;
   background: none;

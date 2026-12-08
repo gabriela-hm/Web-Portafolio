@@ -271,5 +271,6 @@ transform: translateY(-18.6rem);
 
 .flip-card:nth-child(5){
 margin-left: 28.5rem;
-transform: translateY(-37.4rem);
+transform: translateY(-37.3rem);
+margin-bottom: -18.6rem;
 }
