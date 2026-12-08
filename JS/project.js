@@ -94,43 +94,49 @@ document.addEventListener("book:pageChanged", (event) => {
 
 
 //TERMINAL ENLACE REPOSITORIO
-let repoTypeWriterTimer = null;
+let repoTypeWriterTimers = [];
 
 function terminal(container = document) {
-  if (repoTypeWriterTimer) {
-    clearTimeout(repoTypeWriterTimer);
-    repoTypeWriterTimer = null;
-  }
+  repoTypeWriterTimers.forEach((timer) => clearTimeout(timer));
+  repoTypeWriterTimers = [];
 
-  const url = container.querySelector(".repo-link, #enlace");
+  const enlaces = Array.from(container.querySelectorAll(".repo-link, #enlace"));
   const btnCopiar = container.querySelector(".copy-toggle, .copy_toggle, #btnCopiar");
-  if (!url) return;
+  if (enlaces.length === 0) return;
 
-  const enlace = (url.getAttribute("href") || "").trim();
-  if (!enlace) return;
+  enlaces.forEach((url) => {
+    const href = (url.getAttribute("href") || "").trim();
+    if (!href) return;
 
-  url.textContent = "";
-  let i = 0;
+    url.textContent = "";
+    let i = 0;
 
-  function write() {
-    if (i < enlace.length) {
-      url.textContent += enlace.charAt(i);
-      i++;
-      repoTypeWriterTimer = setTimeout(write, 60);
-    } else {
-      repoTypeWriterTimer = null;
+    function write() {
+      if (i < href.length) {
+        url.textContent += href.charAt(i);
+        i++;
+        const timer = setTimeout(write, 60);
+        repoTypeWriterTimers.push(timer);
+      }
     }
-  }
 
-  write();
+    write();
+  });
 
   if (btnCopiar && !btnCopiar.dataset.copyBound) {
     btnCopiar.dataset.copyBound = "true";
     btnCopiar.addEventListener("click", async () => {
-      const currentHref = (url.getAttribute("href") || "").trim();
-      const textToCopy = `git clone ${currentHref}`;
+      const currentEnlaces = Array.from(container.querySelectorAll(".repo-link, #enlace"));
+      const comandos = currentEnlaces
+        .map((el) => (el.getAttribute("href") || "").trim())
+        .filter(Boolean)
+        .map((href) => `git clone ${href}`)
+        .join("\n");
+
+      if (!comandos) return;
+
       try {
-        await navigator.clipboard.writeText(textToCopy);
+        await navigator.clipboard.writeText(comandos);
         btnCopiar.title = "Comando copiado";
       } catch (error) {
         console.error("No se pudo copiar el comando del repositorio", error);
@@ -145,7 +151,7 @@ document.addEventListener("book:pageChanged", (event) => {
 });
 
 document.addEventListener("DOMContentLoaded", () => {
-  const panelInicial = document.querySelector(".book-panel.active");
+  const panelInicial = document.querySelector(".book-panel.active") || document;
   terminal(panelInicial);
 });
 

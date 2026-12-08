@@ -187,7 +187,12 @@
    --star-bg: var(--color-blue-bright);
 
   /* frontend 2 */
-  --galery-bg: var(--color-slate-900);
+  --galery-bg: var(--color-blue-navy);
+
+   /* backend2*/
+  --card-coli-bg: var(--color-blue-navy);
+  --card-hover: var(--color-slate-600);
+  --card-coli-p: var(--color-paper);
   /* BOTONES PARA CAMBIAR DE MODO  */
   --switcher-active: var(--color-blue-sky);
 }
@@ -388,6 +393,11 @@ body[data-tema="atardecer"] {
   /* frontend 2 */
   --galery-bg: var(--color-or-slate-900);
 
+   /* backend2*/
+  --card-coli-bg: var(--color-orange-primary);
+  --card-hover: var(--color-or-slate-500);
+  --card-coli-p: var(--color-or-paper);
+
   /* BOTONES PARA CAMBIAR DE MODO  */
   --switcher-active: var(--color-orange-sky);
 }
@@ -585,6 +595,11 @@ body[data-tema="noche"] {
 
    /* frontend 2 */
   --galery-bg: var(--color-ni-slate-900);
+
+  /* backend2*/
+  --card-coli-bg: var(--color-ni-midnight);
+  --card-hover: var(--color-ni-primary);
+  --card-coli-p: var(--color-ni-paper);
 
   /* BOTONES PARA CAMBIAR DE MODO  */
   --switcher-active: var(--color-ni-slate-300);
