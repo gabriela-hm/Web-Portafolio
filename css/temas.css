@@ -193,6 +193,30 @@
   --card-coli-bg: var(--color-blue-navy);
   --card-hover: var(--color-slate-600);
   --card-coli-p: var(--color-paper);
+
+  /* CONTACT */
+  --bg-header: var(--color-blue-sky);
+  --text-header: var(--color-white);
+  --text-des: var(--color-slate-600);
+  --bg-card: var(--color-white);
+  --bg-des:var(--color-blue-tint);
+  --bg-icon: var(--color-blue-deep);
+  --text-p:var(--color-slate-500);
+  --cv-bg:var(--color-blue-deep);
+  --cv-hover: var(--color-slate-200);
+  --cv-text: var(--color-white);
+  --cv-text-hover:var(--color-slate-700);
+  --flap-top: #058DCC;
+  --flap-left: #0B9DE0;
+  --flap-rigth: #058DCC;
+  --flap-bottom: #0B9DE0;
+  --wrapper-bg: #2a78bd;
+  --text-enve:#374151;
+  --dot-seal-bg: #B2D7BB;
+  --dot-text: #76B785;
+  --dot-border: #458253;
+  --enve-bg:var(--color-blue-tint);
+
   /* BOTONES PARA CAMBIAR DE MODO  */
   --switcher-active: var(--color-blue-sky);
 }
@@ -398,6 +422,29 @@ body[data-tema="atardecer"] {
   --card-hover: var(--color-or-slate-500);
   --card-coli-p: var(--color-or-paper);
 
+   /* CONTACT */
+  --bg-header: var(--color-orange-bright);
+  --text-header: var(--color-or-white);
+  --text-des: var(--color-or-slate-600);
+  --bg-card: var(--color-or-white);
+  --bg-des:var(--color-orange-tint);
+  --bg-icon: var(--color-orange-primary);
+  --text-p:var(--color-or-slate-600);
+  --cv-bg:var(--color-orange-deep);
+  --cv-hover: var(--color-or-slate-200);
+  --cv-text: var(--color-or-white);
+  --cv-text-hover:var(--color-or-slate-900);
+  --flap-top: #F57A38;
+  --flap-left: #EB6D2D;
+  --flap-rigth: #F57A38;
+  --flap-bottom: #EB6D2D;
+  --wrapper-bg: #e68230;
+  --text-enve: var(--color-or-slate-600);
+  --dot-seal-bg: #C69CEC;
+  --dot-text: #994FDE;
+  --dot-border:#7E27CF;
+  --enve-bg:var(--color-orange-tint);
+
   /* BOTONES PARA CAMBIAR DE MODO  */
   --switcher-active: var(--color-orange-sky);
 }
@@ -600,6 +647,29 @@ body[data-tema="noche"] {
   --card-coli-bg: var(--color-ni-midnight);
   --card-hover: var(--color-ni-primary);
   --card-coli-p: var(--color-ni-paper);
+
+ /* CONTACT */
+  --bg-header: var(--color-ni-primary);
+  --text-header: var(--color-ni-white);
+  --text-des: var(--color-ni-slate-600);
+  --bg-card: var(--color-ni-white);
+  --bg-des:var(--color-ni-tint);
+  --bg-icon: var(--color-ni-primary);
+  --text-p:var(--color-ni-slate-500);
+  --cv-bg:var(--color-ni-deep);
+  --cv-hover: var(--color-ni-slate-200);
+  --cv-text: var(--color-ni-white);
+  --cv-text-hover:var(--color-ni-slate-900);
+  --flap-top: #162058;
+  --flap-left: #1d2664;
+  --flap-rigth: #162058;
+  --flap-bottom: #1d2664;
+  --wrapper-bg: #4e5aa4;
+  --text-enve:var(--color-ni-slate-600);
+  --dot-seal-bg: #d1d1d1;
+  --dot-text: #626163;
+  --dot-border:#2e2e2f;
+  --enve-bg:var(--color-ni-tint);
 
   /* BOTONES PARA CAMBIAR DE MODO  */
   --switcher-active: var(--color-ni-slate-300);

@@ -9,3 +9,4 @@ Deploy: [Link del deployment ](https://gabriela-hm.github.io/Web-Portafolio/)
 2. individual / grupal: button
 3. espacio tarjetas scrum y footer
 4. color tarjeta feedback
+5. horario automatico para modos

@@ -1,0 +1,360 @@
+.card-contact{
+  width: 190px;
+  height: 254px;
+  background: var(--bg-des);
+  box-shadow: 7px 5px 10px rgba(0, 0, 0, 0.333);
+}
+
+.imge {
+  height: 70px;
+  background-color: var( --bg-header);
+}
+
+
+.UserName, .Id{
+    font-family: var(--font-sans);
+    font-weight: 600;
+    color: var( --text-header);
+}
+.Description {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  text-align: center;
+  border-color: var(--bg-header);
+  color: var(--text-des);
+  background-color: var(--text-header);
+  transform: translate(5px, 6px);
+  width: 180px;
+  height: 130px;
+  border-radius: 5px;
+}
+
+
+.social-media:before {
+  content: " ";
+  display: block;
+  width: 100%;
+  height: 2px;
+  transform: translatey(10px);
+  background:var(--bg-card);
+}
+
+.social-media a {
+  margin-right: 15px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.social-media a:last-child {
+  margin-right: 0;
+}
+
+.social-media a svg {
+  color:var(--bg-icon);
+  transform: translatex(25px) translateY(20px);
+  width: 20px;
+  fill: currentColor;
+}
+
+#panel-contact .comic-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+#panel-contact .card-contact {
+  width: 82%;
+  max-width: 520px;
+  height: 380px;
+}
+
+#panel-contact .imge {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 140px;
+  padding: 10px;
+}
+
+#panel-contact .imge .Usericon {
+  width: 120px;
+  height: 120px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  object-fit: cover;
+  transform: none;
+}
+
+#panel-contact .user-details {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#panel-contact .imge .UserName,
+#panel-contact .imge .Id {
+  width: 100%;
+  margin: 0;
+  transform: none;
+}
+
+#panel-contact .Description {
+  width: calc(100% - 24px);
+  height: 150px;
+  margin: 12px;
+  padding: 14px;
+  transform: none;
+}
+
+#panel-contact .Description p {
+  color: var(--text-des);
+}
+
+#panel-contact .social-media {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  padding-top: 16px;
+}
+
+#panel-contact .social-media::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: none;
+}
+
+#panel-contact .social-media a {
+  margin: 0;
+}
+
+#panel-contact .social-media a svg {
+  width: 24px;
+  transform: none;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+#panel-contact .social-media a:hover svg,
+#panel-contact .social-media a:focus-visible svg {
+  transform: translateY(-5px) scale(1.15);
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
+}
+
+.text-cv {
+  font-family: var(--font-sans);
+  color: var(--text-p);
+  margin-top: 2rem;
+}
+
+/* BOTON CV*/
+.anchor {
+  text-decoration: none;
+  color: var(--cv-text);
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  border-radius: 50px;
+  border: 2px solid var(--cv-bg);
+  padding: 14px 40px 13px;
+  overflow: hidden;
+  position: relative;
+  margin-top: 1rem;
+}
+
+.anchor:hover {
+  color:var(--cv-text-hover);
+}
+
+.button a::before {
+  position: absolute;
+  content: "";
+  z-index: 0;
+  background-color: var(--cv-bg);
+  left: -5px;
+  right: -5px;
+  bottom: -5px;
+  height: 111%;
+  transition: all .3s ease;
+}
+
+.button a:hover::before {
+  height: 11%;
+}
+
+.button span {
+  position: relative;
+  z-index: 2;
+  transition: all .3s ease;
+}
+
+/* GRACIAS */
+.envelope-card {
+  display: inline-block;
+  margin-top: 8rem;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 300px;
+  aspect-ratio: 16 / 9;
+  background-color: var(--wrapper-bg);
+  transition: all 0.7s ease;
+}
+
+@media (min-width: 640px) {
+  .envelope-wrapper {
+    width: 350px;
+  }
+}
+
+/* Tarjeta interior que sube al pasar el cursor */
+.envelope-letter {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  background-color: var(--enve-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 1.25rem 0;
+  transition: transform 0.3s ease;
+}
+
+.envelope-wrapper:hover .envelope-letter {
+  transform: translateY(-4rem); /* equivale a -translate-y-16 */
+  transition-duration: 1s;
+}
+
+.letter-title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  font-weight: 600;
+  color: var(--text-enve);
+  font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
+@media (min-width: 640px) {
+  .letter-title {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+}
+
+.letter-text {
+  margin: 0;
+  padding: 0 2.5rem;
+  font-size: 10px;
+  color: var(--text-enve);
+}
+
+.letter-wish {
+  margin: 0.35rem 0 0;
+  font-family: Georgia, Cambria, "Times New Roman", Times, serif;
+  font-size: 10px;
+  color: var(--text-enve);
+}
+
+.letter-author {
+  margin: 0;
+  padding-top: 1.25rem;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 10px;
+  color: var(--text-enve);
+}
+
+@media (min-width: 640px) {
+  .letter-text,
+  .letter-wish {
+    font-size: 12px;
+  }
+}
+
+/* Sello del sobre */
+.envelope-seal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 40;
+  width: 2.5rem;
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px;
+  background-color:var(--dot-seal-bg);
+  color: var(--dot-text);
+  border: 4px solid var(--dot-border);
+  transform: translate(-50%, -50%);
+  font-size: 10px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  clip-path: polygon(
+    50% 0%,
+    80% 10%,
+    100% 35%,
+    100% 70%,
+    80% 90%,
+    50% 100%,
+    20% 90%,
+    0% 70%,
+    0% 35%,
+    20% 10%
+  );
+  transition: all 1s ease;
+}
+
+.envelope-wrapper:hover .envelope-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0) rotate(180deg);
+}
+
+/* Solapas del sobre */
+.envelope-flap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transition: all 0.7s ease;
+}
+
+.flap-top {
+  z-index: 10;
+  background-color: var(--flap-top);
+  clip-path: polygon(50% 50%, 100% 0, 0 0);
+  transition-duration: 1s;
+}
+
+.envelope-wrapper:hover .flap-top {
+  clip-path: polygon(50% 0%, 100% 0, 0 0);
+  transition-duration: 0.1s;
+}
+
+.flap-left {
+  z-index: 5;
+  background-color: var(--flap-left);
+  clip-path: polygon(50% 50%, 0 0, 0 100%);
+}
+
+.flap-right {
+  z-index: 5;
+  background-color: var(--flap-rigth);
+  clip-path: polygon(50% 50%, 100% 0, 100% 100%);
+}
+
+.flap-bottom {
+  z-index: 6;
+  background-color: var(--flap-bottom);
+  clip-path: polygon(50% 50%, 100% 100%, 0 100%);
+}
