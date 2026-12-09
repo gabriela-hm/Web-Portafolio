@@ -33,6 +33,9 @@ function buildSwitcher() {
   const box = document.createElement("div");
   box.className = "theme-switcher";
 
+  const themeButtons = document.createElement("div");
+  themeButtons.className = "theme-buttons";
+
   themes.forEach(function (theme) {
     const button = document.createElement("button");
     button.type = "button";
@@ -50,8 +53,18 @@ function buildSwitcher() {
       setTheme(theme);
     });
 
-    box.appendChild(button);
+    themeButtons.appendChild(button);
   });
+
+  box.appendChild(themeButtons);
+
+  const languageButton = document.createElement("button");
+  languageButton.type = "button";
+  languageButton.className = "language-button";
+  languageButton.textContent = "English";
+  languageButton.disabled = true;
+  languageButton.title = "Pronto estará activado";
+  box.appendChild(languageButton);
 
   document.body.appendChild(box);
 }
