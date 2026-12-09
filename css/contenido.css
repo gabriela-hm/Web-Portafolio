@@ -182,24 +182,51 @@
 /* lista contenidos*/
 .book-panel {
   display: none;
-  animation: fadeInPanel 0.35s ease forwards;
   max-width: 680px;
   margin: 0 auto;
 }
 
 .book-panel.active {
   display: block;
+  transform-origin: left center;
+  backface-visibility: hidden;
+  animation: turnPage 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
-@keyframes fadeInPanel {
+.book-panel.active.turn-backward {
+  transform-origin: right center;
+  animation-name: turnPageBackward;
+}
+
+@keyframes turnPage {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: rotateY(8deg) translateX(-10px) scale(0.985);
+  }
+
+  45% {
+    opacity: 0.75;
   }
 
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: rotateY(0) translateX(0) scale(1);
+  }
+}
+
+@keyframes turnPageBackward {
+  from {
+    opacity: 0;
+    transform: rotateY(-8deg) translateX(10px) scale(0.985);
+  }
+
+  45% {
+    opacity: 0.75;
+  }
+
+  to {
+    opacity: 1;
+    transform: rotateY(0) translateX(0) scale(1);
   }
 }
 

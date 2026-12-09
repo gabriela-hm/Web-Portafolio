@@ -11,6 +11,30 @@ const SPREADS = [
 
 let isOpen = false;
 let currentSpreadIdx = 0;
+const pageTurnSound = new Audio("sounds/opnning.mp3");
+const bookOpeningSound = new Audio("sounds/open.mp3");
+const bookClosingSound = new Audio("sounds/closing.mp3");
+
+function playPageTurnSound() {
+  pageTurnSound.currentTime = 0;
+  pageTurnSound.play().catch((error) => {
+    console.error("No se pudo reproducir el sonido de pasar la hoja.", error);
+  });
+}
+
+function playBookOpeningSound() {
+  bookOpeningSound.currentTime = 0;
+  bookOpeningSound.play().catch((error) => {
+    console.error("No se pudo reproducir el sonido al abrir el libro.", error);
+  });
+}
+
+function playBookClosingSound() {
+  bookClosingSound.currentTime = 0;
+  bookClosingSound.play().catch((error) => {
+    console.error("No se pudo reproducir el sonido al cerrar el libro.", error);
+  });
+}
 
 // DOM elementos
 const bookStage = document.getElementById("book-container");
@@ -35,8 +59,10 @@ function buildDots() {
     dot.setAttribute("aria-label", `Ir a página ${index + 1}: ${spread.title}`);
     //Define la acción de salto de página al hacer clic
     dot.addEventListener("click", () => {
+      const direction = index < currentSpreadIdx ? "backward" : "forward";
       currentSpreadIdx = index;
-      updateView();
+      playPageTurnSound();
+      updateView(direction);
     });
     dotsContainer.appendChild(dot);
   });
@@ -47,6 +73,7 @@ function openBook() {
   if (isOpen) return;
 
   isOpen = true;
+  playBookOpeningSound();
 
   // Mostrar la página interior detrás de la portada
   bookOpen.style.display = "flex";
@@ -82,6 +109,7 @@ bookClosed.addEventListener("transitionend", (event) => {
 function closeBook() {
   if (!isOpen) return;
 
+  playBookClosingSound();
   isOpen = false;
 
   bookOpen.classList.remove("page-opening");
@@ -97,15 +125,18 @@ function closeBook() {
 }
 
 // Actualiza la vista interior del libro o pliego activo
-function updateView() {
+function updateView(direction = "forward") {
   // Oculta todos los paneles de contenido eliminando la clase 'active'
   document.querySelectorAll(".book-panel").forEach((panel) => {
-    panel.classList.remove("active");
+    panel.classList.remove("active", "turn-backward");
   });
   // Obtiene los datos actual y muestra su panel correspondiente
   const current = SPREADS[currentSpreadIdx];
   const activePanel = document.getElementById(`panel-${current.id}`);
   if (activePanel) {
+    if (direction === "backward") {
+      activePanel.classList.add("turn-backward");
+    }
     activePanel.classList.add("active");
     spreadBody.scrollTop = 0;
   }
@@ -138,9 +169,11 @@ window.goToSpread = function (targetId) {
   // Si el libro está cerrado, lo abre primero
   if (foundIdx !== -1) {
     if (!isOpen) openBook();
+    playPageTurnSound();
     // Actualiza el índice actual y refresca la vista
+    const direction = foundIdx < currentSpreadIdx ? "backward" : "forward";
     currentSpreadIdx = foundIdx;
-    updateView();
+    updateView(direction);
   }
 };
 
@@ -156,14 +189,16 @@ btnClose.addEventListener("click", (e) => {
 btnPrev.addEventListener("click", () => {
   if (currentSpreadIdx > 0) {
     currentSpreadIdx--;
-    updateView();
+    playPageTurnSound();
+    updateView("backward");
   }
 });
 
 btnNext.addEventListener("click", () => {
   if (currentSpreadIdx < SPREADS.length - 1) {
     currentSpreadIdx++;
-    updateView();
+    playPageTurnSound();
+    updateView("forward");
   }
 });
 
@@ -179,10 +214,12 @@ document.addEventListener("keydown", (e) => {
   //Navega hacia adelante con la flecha derecha, hacia atrás con la izquierda, o cierra con Escape
   if (e.key === "ArrowRight" && currentSpreadIdx < SPREADS.length - 1) {
     currentSpreadIdx++;
+    playPageTurnSound();
     updateView();
   } else if (e.key === "ArrowLeft" && currentSpreadIdx > 0) {
     currentSpreadIdx--;
-    updateView();
+    playPageTurnSound();
+    updateView("backward");
   } else if (e.key === "Escape") {
     closeBook();
   }
